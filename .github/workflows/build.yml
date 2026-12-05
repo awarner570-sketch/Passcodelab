@@ -1,0 +1,27 @@
+name: Build PasscodeLab
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Build Flipper app
+        uses: flipperdevices/flipperzero-ufbt-action@v0.1
+        id: build
+        with:
+          sdk-index-url: https://up.momentum-fw.dev/firmware/directory.json
+          sdk-channel: dev
+
+      - name: Save compiled app
+        uses: actions/upload-artifact@v4
+        with:
+          name: PasscodeLab
+          path: ${{ steps.build.outputs.fap-artifacts }}
