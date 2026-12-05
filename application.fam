@@ -1,0 +1,11 @@
+App(
+    appid="passcodelab",
+    name="PasscodeLab",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="passcodelab_app",
+    stack_size=2 * 1024,
+    fap_category="Tools",
+    requires=[
+        "gui",
+    ],
+)
